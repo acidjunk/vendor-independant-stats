@@ -1,0 +1,47 @@
+services:
+  thingsdb:
+    build:
+      context: ./thingsdb
+    image: wireless-stats/thingsdb:1.11.1
+    command: ["--init"]
+    ports:
+      - "127.0.0.1:9200:9200"   # socket protocol (python-thingsdb)
+      - "127.0.0.1:9210:9210"   # HTTP API
+      - "127.0.0.1:8088:8080"   # status (/healthy, /ready)
+    volumes:
+      - thingsdb-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/ready"]
+      interval: 5s
+      retries: 20
+
+  backend:
+    image: wireless-stats/backend:dev
+    build:
+      context: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      THINGSDB_HOST: thingsdb
+    volumes:
+      - ./config:/config:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      thingsdb:
+        condition: service_healthy
+
+  frontend:
+    image: wireless-stats/frontend:dev
+    build:
+      context: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  thingsdb-data:

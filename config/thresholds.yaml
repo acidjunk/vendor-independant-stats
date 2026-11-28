@@ -1,0 +1,15 @@
+# Thresholds that turn a KPI value into a status (good / warning / critical) for the smiley view.
+# PLACEHOLDER values: on the Wireless statistieken v2 page the thresholds are an open question
+# ("Who sets the thresholds", "Thresholds under operator control"). Change `version` with every edit.
+# direction lower: lower is better (times); higher: higher is better (MOS, throughput).
+# Values in the stored unit: seconds, MOS, Mbit/s.
+version: "2026-11-14-placeholder"
+kpis:
+  assoc_time_s:     {direction: lower,  good: 0.30, warning: 0.60}
+  radius_time_s:    {direction: lower,  good: 0.20, warning: 0.50}
+  dhcp_time_s:      {direction: lower,  good: 0.10, warning: 0.30}
+  dns_time_s:       {direction: lower,  good: 0.025, warning: 0.10}
+  mos:              {direction: higher, good: 4.0,  warning: 3.6}
+  http_dl_mbps:     {direction: higher, good: 30,   warning: 20}  # iPerf3 is capped at 50; 2.4 GHz reaches about 35
+  http_ul_mbps:     {direction: higher, good: 30,   warning: 20}
+  internet_dl_mbps: {direction: higher, good: 100,  warning: 50}

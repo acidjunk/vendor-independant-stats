@@ -1,0 +1,131 @@
+{
+ "_note": "Synthetic fixture built from the documented schema (see vendor notes). Not real production data. owgw statistics (state message) plus device info.",
+ "ts": "2026-11-12T18:00:00Z",
+ "venue": "Demo OpenWiFi Venue",
+ "hostname": "owifi-ap-01",
+ "model": "edgecore_eap102",
+ "connected": true,
+ "state": {
+  "version": 1,
+  "uuid": 1794500000,
+  "serial": "903cb3bb2401",
+  "unit": {
+   "load": [
+    0.12,
+    0.1,
+    0.08
+   ],
+   "cpu_load": [
+    6.0,
+    4.0
+   ],
+   "localtime": 1794506400,
+   "uptime": 123456,
+   "temperature": [
+    52.0
+   ],
+   "memory": {
+    "free": 310000000,
+    "total": 512000000,
+    "cached": 40000000,
+    "buffered": 1000000
+   }
+  },
+  "radios": [
+   {
+    "channel": 1,
+    "channel_width": "20",
+    "tx_power": 14,
+    "phy": "platform/soc/a000000.wifi",
+    "band": [
+     "2G"
+    ],
+    "frequency": [
+     2412
+    ],
+    "survey": [
+     {
+      "frequency": 2412,
+      "noise": -92,
+      "time": 60000,
+      "busy": 27000,
+      "time_rx": 15000,
+      "time_tx": 6000
+     }
+    ]
+   },
+   {
+    "channel": 36,
+    "channel_width": "80",
+    "tx_power": 20,
+    "phy": "platform/soc/a800000.wifi",
+    "band": [
+     "5G"
+    ],
+    "frequency": [
+     5180,
+     5200,
+     5220,
+     5240
+    ],
+    "survey": [
+     {
+      "frequency": 5180,
+      "noise": -97,
+      "time": 60000,
+      "busy": 9000,
+      "time_rx": 4000,
+      "time_tx": 2000
+     }
+    ]
+   }
+  ],
+  "interfaces": [
+   {
+    "name": "up0v0",
+    "ssids": [
+     {
+      "bssid": "5c:5b:35:00:01:b1",
+      "ssid": "eduroam",
+      "band": "2G",
+      "mode": "ap",
+      "radio": {
+       "$ref": "#/radios/0"
+      },
+      "associations": [
+       {
+        "bssid": "5c:5b:35:00:01:b1",
+        "station": "02:00:00:00:00:01",
+        "rssi": -61,
+        "connected": 300
+       }
+      ]
+     },
+     {
+      "bssid": "5c:5b:35:00:01:b2",
+      "ssid": "eduroam",
+      "band": "5G",
+      "mode": "ap",
+      "radio": {
+       "$ref": "#/radios/1"
+      },
+      "associations": [
+       {
+        "bssid": "5c:5b:35:00:01:b2",
+        "station": "02:00:00:00:00:02",
+        "rssi": -55,
+        "connected": 1200
+       },
+       {
+        "bssid": "5c:5b:35:00:01:b2",
+        "station": "02:00:00:00:00:03",
+        "rssi": -67,
+        "connected": 50
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

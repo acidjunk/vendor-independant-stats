@@ -1,0 +1,36 @@
+[project]
+name = "wireless-stats"
+version = "0.1.0"
+description = "Prototype: vendor specific wireless stats parsed into a vendor independent layer, stored in ThingsDB"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-thingsdb>=1.4",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.4",
+    "httpx>=0.27",
+    "pyyaml>=6",
+    "structlog>=24",
+    "tzdata",
+    # aruba-client 0.3.0 (Aruba Central + UXI). PyPI has 0.2.0 without UXI; pin the GitHub
+    # commit of branch uxi-sensors until 0.3.0 is released, then use "aruba-client>=0.3.0".
+    "aruba-client @ https://github.com/workfloworchestrator/aruba-client/archive/ba06fb78006a8f7c9931bd4cf9bfbd50348d679a.tar.gz",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true  # aruba-client from GitHub, see dependencies
+
+[tool.hatch.build.targets.wheel]
+packages = ["wireless_stats"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

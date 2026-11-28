@@ -1,0 +1,28 @@
+{
+ "_note": "Synthetic fixture built from the documented schema (see vendor notes). Not real production data. Flat shape inferred from the current Netexperience table; the real NetExperience API is unknown.",
+ "ts": "2026-11-12T18:00:00Z",
+ "aps": [
+  {
+   "hostName": "owifi-ne-01",
+   "serialId": "NE0000001",
+   "model": "EAP101",
+   "macAddress": "90:3c:b3:bb:30:00",
+   "customerId": "7",
+   "locationId": "42",
+   "locationName": "netexp-loc-42",
+   "connected": true,
+   "upTime": 99000,
+   "freeMemory": 200000000,
+   "channel_2G": 6,
+   "channel_5G": 149,
+   "clients_2G": 4,
+   "clients_5G": 11,
+   "channelUtil_2G": 38,
+   "channelUtil_5G": 14,
+   "noiseFlr_2G": -94,
+   "noiseFlr_5G": -97,
+   "rxBytes_2G": 1200000,
+   "txBytes_2G": 5600000
+  }
+ ]
+}

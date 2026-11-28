@@ -1,0 +1,626 @@
+// ThingsDB schema for collection //wireless.
+// Statements are separated by a line with only `// ---`; migrate.py runs them one by one.
+// Types fix field types before the first write (design decision "Types and units fixed
+// before the first write"): a float field rejects an int, a wrong band string, etc.
+//
+// Layout of the collection root:
+//   .customers      {customer_id: Customer}       institution
+//   .locations      {location_id: Location}       campus, one AP vendor
+//   .subscriptions  {subscription_id: Subscription} building
+//   .aps            {serial: AccessPoint}
+//   .sensors        {sensor_id: Sensor}
+//   .mac_index      {mac: serial}        ap_mac, radio MACs and BSSIDs, for the sensor resolver
+//   .raw            {source: {device_key: [RawRecord]}} tier 1: untouched vendor payloads, per device
+//                   (site, organisation, AP or sensor), oldest first
+//   .seen           {dedup key: int}     UXI Data Push is "at least once"
+
+// --- AP side
+
+set_type('Radio', {
+    band: 'str?',
+    channel: 'int?',
+    channel_width_mhz: 'int?',
+    tx_power_dbm: 'float?',
+    noise_floor_dbm: 'float?',
+    util_pct: 'float?',
+    util_tx_pct: 'float?',
+    util_rx_pct: 'float?',
+    util_non_wifi_pct: 'float?',
+    clients: 'int?',
+    radio_mac: 'str',
+    bssids: '[str]',
+});
+// ---
+set_type('ApSample', {
+    ts: 'datetime',
+    up: 'int?',
+    clients: 'int?',
+    uptime_s: 'int?',
+    cpu_pct: 'float?',
+    mem_free_bytes: 'int?',
+    radios: '[Radio]',
+});
+// ---
+set_type('AccessPoint', {
+    serial: 'str',
+    hostname: 'str',
+    model: 'str',
+    ap_mac: 'str',
+    vendor: 'str',
+    source: 'str',
+    site: 'str',
+    site_id: 'str',
+    subscription_id: 'str',
+    last_seen: 'datetime',
+    samples: '[ApSample]',
+});
+// ---
+set_type('Summary', {
+    ts: 'datetime',
+    interval_s: 'int',
+    aps_total: 'int',
+    aps_up: 'int',
+    clients_2_4ghz: 'int',
+    clients_5ghz: 'int',
+    clients_6ghz: 'int',
+    clients_total: 'int',
+    sensors_total: 'int',
+    sensors_up: 'int',
+    util_2_4_pct: 'float?',
+    util_5_pct: 'float?',
+    util_6_pct: 'float?',
+});
+// --- sensor side
+set_type('SensorTest', {
+    ts: 'datetime',
+    test_uid: 'str',
+    sensor_id: 'str',
+    network_type: 'str',
+    band: 'str?',
+    test_code: 'str',
+    rssi_dbm: 'float?',
+    dhcp_time_s: 'float?',
+    assoc_time_s: 'float?',
+    dns_time_s: 'float?',
+    radius_time_s: 'float?',
+    http_dl_mbps: 'float?',
+    http_ul_mbps: 'float?',
+    mos: 'float?',
+    internet_dl_mbps: 'float?',
+    latency_ms: 'float?',
+    jitter_ms: 'float?',
+    packet_loss_pct: 'float?',
+    web_time_s: 'float?',
+});
+// ---
+set_type('KpiSample', {
+    ts: 'datetime',
+    source: 'str',
+    network_type: 'str',
+    band: 'str?',
+    interval_s: 'int',
+    tests: 'int',
+    dhcp_time_s: 'float?',
+    assoc_time_s: 'float?',
+    dns_time_s: 'float?',
+    radius_time_s: 'float?',
+    http_dl_mbps: 'float?',
+    http_ul_mbps: 'float?',
+    mos: 'float?',
+    internet_dl_mbps: 'float?',
+});
+// ---
+set_type('ExperienceSample', {
+    ts: 'datetime',
+    subscription_id: 'str',
+    ap_name: 'str',
+    ap_serial: 'str',
+    floor: 'str',
+    band: 'str?',
+    network_type: 'str',
+    phy_mode: 'str',
+    interval_s: 'int?',
+    orb_score: 'float?',
+    responsiveness_score: 'float?',
+    reliability_score: 'float?',
+    speed_score: 'float?',
+    dns_time_s: 'float?',
+    internet_dl_mbps: 'float?',
+    internet_ul_mbps: 'float?',
+    web_ttfb_s: 'float?',
+    latency_ms: 'float?',
+    jitter_ms: 'float?',
+    packet_loss_pct: 'float?',
+    router_latency_ms: 'float?',
+    router_packet_loss_pct: 'float?',
+    rssi_dbm: 'float?',
+    tx_phy_mbps: 'float?',
+    rx_phy_mbps: 'float?',
+    channel: 'int?',
+    channel_width_mhz: 'int?',
+    ap_changes: 'int?',
+    mos_est: 'float?',
+});
+// ---
+set_type('Sensor', {
+    sensor_id: 'str',
+    name: 'str',
+    source: 'str',
+    group: 'str',
+    subscription_id: 'str',
+    online: 'bool?',
+    last_seen: 'datetime?',
+    samples: '[ExperienceSample]',
+});
+// ---
+set_type('Subscription', {
+    subscription_id: 'str',
+    location_id: 'str',
+    servicetype: 'str',
+    vendor: 'str',
+    location_ref: 'str',
+    location_name: 'str',
+    sites: '[str]',
+    tests: '[SensorTest]',
+    kpis: '[KpiSample]',
+    summaries: '[Summary]',
+});
+// ---
+set_type('Customer', {
+    customer_id: 'str',
+    name: 'str',
+    location_ids: '[str]',
+});
+// ---
+set_type('Location', {
+    location_id: 'str',
+    customer_id: 'str',
+    name: 'str',
+    vendor: 'str',
+    subscription_ids: '[str]',
+});
+// ---
+set_type('RawRecord', {
+    source: 'str',
+    device_key: 'str',
+    received_at: 'datetime',
+    payload: 'str',  // JSON text, byte for byte what the vendor sent
+});
+// --- root containers
+.customers = {};
+.locations = {};
+.subscriptions = {};
+.aps = {};
+.sensors = {};
+.mac_index = {};
+.raw = {};
+.seen = {};
+// --- procedures
+new_procedure('upsert_subscription', |d| {
+    sub = .subscriptions.get(d.subscription_id);
+    if (is_nil(sub)) {
+        sub = Subscription{
+            subscription_id: d.subscription_id,
+            servicetype: d.servicetype,
+            vendor: d.vendor,
+            location_ref: d.location_ref,
+            location_name: d.location_name,
+            location_id: d.location_id,
+            sites: d.sites,
+        };
+        .subscriptions.set(d.subscription_id, sub);
+    } else {
+        sub.location_id = d.location_id;
+        sub.vendor = d.vendor;
+        sub.location_ref = d.location_ref;
+        sub.location_name = d.location_name;
+        sub.sites = d.sites;
+    };
+    sub.subscription_id;
+});
+// ---
+new_procedure('upsert_location', |d| {
+    loc = .locations.get(d.location_id);
+    if (is_nil(loc)) {
+        loc = Location{location_id: d.location_id};
+        .locations.set(d.location_id, loc);
+    };
+    loc.name = d.name;
+    loc.customer_id = d.customer_id;
+    loc.vendor = d.vendor;
+    loc.subscription_ids = d.subscription_ids;
+    loc.location_id;
+});
+// ---
+new_procedure('upsert_customer', |d| {
+    c = .customers.get(d.customer_id);
+    if (is_nil(c)) {
+        c = Customer{customer_id: d.customer_id};
+        .customers.set(d.customer_id, c);
+    };
+    c.name = d.name;
+    c.location_ids = d.location_ids;
+    c.customer_id;
+});
+// ---
+new_procedure('add_raw', |source, device_key, received_at, payload| {
+    if (!.raw.has(source)) {
+        .raw.set(source, {});
+    };
+    devs = .raw.get(source);
+    key = device_key == '' ? 'unknown' : device_key;
+    if (!devs.has(key)) {
+        devs.set(key, []);
+    };
+    devs.get(key).push(RawRecord{
+        source: source,
+        device_key: key,
+        received_at: datetime(received_at),
+        payload: payload,
+    });
+    nil;
+});
+// ---
+// Seeder: many raw records at once, rows = [{device_key, received_at, payload}], oldest first.
+new_procedure('add_raw_batch', |source, rows| {
+    if (!.raw.has(source)) {
+        .raw.set(source, {});
+    };
+    devs = .raw.get(source);
+    rows.each(|d| {
+        key = d.device_key == '' ? 'unknown' : d.device_key;
+        if (!devs.has(key)) {
+            devs.set(key, []);
+        };
+        devs.get(key).push(RawRecord{
+            source: source,
+            device_key: key,
+            received_at: datetime(d.received_at),
+            payload: d.payload,
+        });
+    });
+    rows.len();
+});
+// ---
+// One call per batch of normalized ApStatus rows (see normalized/models.py).
+new_procedure('add_ap_samples', |rows| {
+    rows.each(|d| {
+        ap = .aps.get(d.serial);
+        ts = datetime(d.ts);
+        if (is_nil(ap)) {
+            ap = AccessPoint{serial: d.serial, last_seen: ts};
+            .aps.set(d.serial, ap);
+        };
+        ap.hostname = d.hostname;
+        ap.model = d.model;
+        ap.ap_mac = d.ap_mac;
+        ap.vendor = d.vendor;
+        ap.source = d.source;
+        ap.site = d.site;
+        ap.site_id = d.site_id;
+        ap.subscription_id = d.tags.subscription_id;
+        if (ts > ap.last_seen) {
+            ap.last_seen = ts;
+        };
+        radios = d.radios.map(|r| Radio{
+            band: r.band,
+            channel: r.channel,
+            channel_width_mhz: r.channel_width_mhz,
+            tx_power_dbm: r.tx_power_dbm,
+            noise_floor_dbm: r.noise_floor_dbm,
+            util_pct: r.util_pct,
+            util_tx_pct: r.util_tx_pct,
+            util_rx_pct: r.util_rx_pct,
+            util_non_wifi_pct: r.util_non_wifi_pct,
+            clients: r.clients,
+            radio_mac: r.radio_mac,
+            bssids: r.bssids,
+        });
+        // Same timestamp again (re-pull, at-least-once push): replace, do not duplicate.
+        ap.samples.remove(|s| s.ts == ts);
+        ap.samples.push(ApSample{
+            ts: ts,
+            up: d.up,
+            clients: d.clients,
+            uptime_s: d.uptime_s,
+            cpu_pct: d.cpu_pct,
+            mem_free_bytes: d.mem_free_bytes,
+            radios: radios,
+        });
+        if (d.ap_mac != '') {
+            .mac_index.set(d.ap_mac, d.serial);
+        };
+        radios.each(|r| {
+            if (r.radio_mac != '') {
+                .mac_index.set(r.radio_mac, d.serial);
+            };
+            r.bssids.each(|b| .mac_index.set(b, d.serial));
+        });
+    });
+    rows.len();
+});
+// ---
+new_procedure('upsert_sensor', |d| {
+    s = .sensors.get(d.sensor_id);
+    if (is_nil(s)) {
+        s = Sensor{sensor_id: d.sensor_id};
+        .sensors.set(d.sensor_id, s);
+    };
+    s.name = d.name;
+    s.source = d.source;
+    s.group = d.group;
+    s.subscription_id = d.subscription_id;
+    if (!is_nil(d.online)) {
+        s.online = d.online;
+    };
+    if (!is_nil(d.last_seen)) {
+        s.last_seen = datetime(d.last_seen);
+    };
+    s.sensor_id;
+});
+// ---
+// UXI tests. Returns the number of new tests (duplicates by test_uid are skipped).
+new_procedure('add_sensor_tests', |subscription_id, rows| {
+    sub = .subscriptions.get(subscription_id);
+    added = 0;
+    rows.each(|d| {
+        key = `uxi:{d.test_uid}`;
+        if (d.test_uid == '' || !.seen.has(key)) {
+            if (d.test_uid != '') {
+                .seen.set(key, int(datetime()));
+            };
+            sub.tests.push(SensorTest{
+                ts: datetime(d.ts),
+                test_uid: d.test_uid,
+                sensor_id: d.sensor_id,
+                network_type: d.network_type,
+                band: d.band,
+                test_code: d.test_code,
+                rssi_dbm: d.rssi_dbm,
+                dhcp_time_s: d.dhcp_time_s,
+                assoc_time_s: d.assoc_time_s,
+                dns_time_s: d.dns_time_s,
+                radius_time_s: d.radius_time_s,
+                http_dl_mbps: d.http_dl_mbps,
+                http_ul_mbps: d.http_ul_mbps,
+                mos: d.mos,
+                internet_dl_mbps: d.internet_dl_mbps,
+                latency_ms: d.latency_ms,
+                jitter_ms: d.jitter_ms,
+                packet_loss_pct: d.packet_loss_pct,
+                web_time_s: d.web_time_s,
+            });
+            added += 1;
+        };
+    });
+    added;
+});
+// ---
+// Replace the KPI rows of one subscription for the given (ts, band, network_type) keys.
+new_procedure('put_kpis', |subscription_id, rows| {
+    sub = .subscriptions.get(subscription_id);
+    rows.each(|d| {
+        ts = datetime(d.ts);
+        sub.kpis.remove(|k| k.ts == ts && k.band == d.band && k.network_type == d.network_type);
+        sub.kpis.push(KpiSample{
+            ts: ts,
+            source: d.source,
+            network_type: d.network_type,
+            band: d.band,
+            interval_s: d.interval_s,
+            tests: d.tests,
+            dhcp_time_s: d.dhcp_time_s,
+            assoc_time_s: d.assoc_time_s,
+            dns_time_s: d.dns_time_s,
+            radius_time_s: d.radius_time_s,
+            http_dl_mbps: d.http_dl_mbps,
+            http_ul_mbps: d.http_ul_mbps,
+            mos: d.mos,
+            internet_dl_mbps: d.internet_dl_mbps,
+        });
+    });
+    rows.len();
+});
+// ---
+new_procedure('add_experience', |sensor_id, rows| {
+    s = .sensors.get(sensor_id);
+    rows.each(|d| {
+        ts = datetime(d.ts);
+        s.samples.remove(|x| x.ts == ts);
+        s.samples.push(ExperienceSample{
+            ts: ts,
+            subscription_id: d.tags.subscription_id,
+            ap_name: d.ap_name,
+            ap_serial: d.ap_serial,
+            floor: d.floor,
+            band: d.band,
+            network_type: d.network_type,
+            phy_mode: d.phy_mode,
+            interval_s: d.interval_s,
+            orb_score: d.orb_score,
+            responsiveness_score: d.responsiveness_score,
+            reliability_score: d.reliability_score,
+            speed_score: d.speed_score,
+            dns_time_s: d.dns_time_s,
+            internet_dl_mbps: d.internet_dl_mbps,
+            internet_ul_mbps: d.internet_ul_mbps,
+            web_ttfb_s: d.web_ttfb_s,
+            latency_ms: d.latency_ms,
+            jitter_ms: d.jitter_ms,
+            packet_loss_pct: d.packet_loss_pct,
+            router_latency_ms: d.router_latency_ms,
+            router_packet_loss_pct: d.router_packet_loss_pct,
+            rssi_dbm: d.rssi_dbm,
+            tx_phy_mbps: d.tx_phy_mbps,
+            rx_phy_mbps: d.rx_phy_mbps,
+            channel: d.channel,
+            channel_width_mhz: d.channel_width_mhz,
+            ap_changes: d.ap_changes,
+            mos_est: d.mos_est,
+        });
+        s.last_seen = ts;
+    });
+    rows.len();
+});
+// ---
+// Seeder: append without the per row remove.
+new_procedure('append_experience', |sensor_id, rows| {
+    s = .sensors.get(sensor_id);
+    rows.each(|d| {
+        s.samples.push(ExperienceSample{
+            ts: datetime(d.ts),
+            subscription_id: d.tags.subscription_id,
+            ap_name: d.ap_name,
+            ap_serial: d.ap_serial,
+            floor: d.floor,
+            band: d.band,
+            network_type: d.network_type,
+            phy_mode: d.phy_mode,
+            interval_s: d.interval_s,
+            orb_score: d.orb_score,
+            responsiveness_score: d.responsiveness_score,
+            reliability_score: d.reliability_score,
+            speed_score: d.speed_score,
+            dns_time_s: d.dns_time_s,
+            internet_dl_mbps: d.internet_dl_mbps,
+            internet_ul_mbps: d.internet_ul_mbps,
+            web_ttfb_s: d.web_ttfb_s,
+            latency_ms: d.latency_ms,
+            jitter_ms: d.jitter_ms,
+            packet_loss_pct: d.packet_loss_pct,
+            router_latency_ms: d.router_latency_ms,
+            router_packet_loss_pct: d.router_packet_loss_pct,
+            rssi_dbm: d.rssi_dbm,
+            tx_phy_mbps: d.tx_phy_mbps,
+            rx_phy_mbps: d.rx_phy_mbps,
+            channel: d.channel,
+            channel_width_mhz: d.channel_width_mhz,
+            ap_changes: d.ap_changes,
+            mos_est: d.mos_est,
+        });
+        if (is_nil(s.last_seen) || datetime(d.ts) > s.last_seen) {
+            s.last_seen = datetime(d.ts);
+        };
+    });
+    rows.len();
+});
+// ---
+new_procedure('put_summary', |subscription_id, d| {
+    sub = .subscriptions.get(subscription_id);
+    ts = datetime(d.ts);
+    sub.summaries.remove(|x| x.ts == ts);
+    sub.summaries.push(Summary{
+        ts: ts,
+        interval_s: d.interval_s,
+        aps_total: d.aps_total,
+        aps_up: d.aps_up,
+        clients_2_4ghz: d.clients_2_4ghz,
+        clients_5ghz: d.clients_5ghz,
+        clients_6ghz: d.clients_6ghz,
+        clients_total: d.clients_total,
+        sensors_total: d.sensors_total,
+        sensors_up: d.sensors_up,
+        util_2_4_pct: d.util_2_4_pct,
+        util_5_pct: d.util_5_pct,
+        util_6_pct: d.util_6_pct,
+    });
+    nil;
+});
+// ---
+// Bulk procedures for the seeder: append only, no per row `remove` (that is O(n) per sample).
+// Only safe on a fresh collection or for timestamps that are not stored yet.
+new_procedure('append_ap_samples', |serial, rows| {
+    ap = .aps.get(serial);
+    rows.each(|d| {
+        ap.samples.push(ApSample{
+            ts: datetime(d.ts),
+            up: d.up,
+            clients: d.clients,
+            uptime_s: d.uptime_s,
+            cpu_pct: d.cpu_pct,
+            mem_free_bytes: d.mem_free_bytes,
+            radios: d.radios.map(|r| Radio{
+                band: r.band,
+                channel: r.channel,
+                channel_width_mhz: r.channel_width_mhz,
+                tx_power_dbm: r.tx_power_dbm,
+                noise_floor_dbm: r.noise_floor_dbm,
+                util_pct: r.util_pct,
+                util_tx_pct: r.util_tx_pct,
+                util_rx_pct: r.util_rx_pct,
+                util_non_wifi_pct: r.util_non_wifi_pct,
+                clients: r.clients,
+                radio_mac: r.radio_mac,
+                bssids: r.bssids,
+            }),
+        });
+    });
+    rows.len();
+});
+// ---
+new_procedure('append_summaries', |subscription_id, rows| {
+    sub = .subscriptions.get(subscription_id);
+    rows.each(|d| sub.summaries.push(Summary{
+        ts: datetime(d.ts),
+        interval_s: d.interval_s,
+        aps_total: d.aps_total,
+        aps_up: d.aps_up,
+        clients_2_4ghz: d.clients_2_4ghz,
+        clients_5ghz: d.clients_5ghz,
+        clients_6ghz: d.clients_6ghz,
+        clients_total: d.clients_total,
+        sensors_total: d.sensors_total,
+        sensors_up: d.sensors_up,
+        util_2_4_pct: d.util_2_4_pct,
+        util_5_pct: d.util_5_pct,
+        util_6_pct: d.util_6_pct,
+    }));
+    rows.len();
+});
+// ---
+new_procedure('append_kpis', |subscription_id, rows| {
+    sub = .subscriptions.get(subscription_id);
+    rows.each(|d| sub.kpis.push(KpiSample{
+        ts: datetime(d.ts),
+        source: d.source,
+        network_type: d.network_type,
+        band: d.band,
+        interval_s: d.interval_s,
+        tests: d.tests,
+        dhcp_time_s: d.dhcp_time_s,
+        assoc_time_s: d.assoc_time_s,
+        dns_time_s: d.dns_time_s,
+        radius_time_s: d.radius_time_s,
+        http_dl_mbps: d.http_dl_mbps,
+        http_ul_mbps: d.http_ul_mbps,
+        mos: d.mos,
+        internet_dl_mbps: d.internet_dl_mbps,
+    }));
+    rows.len();
+});
+// ---
+// Retention. ThingsDB keeps everything in memory, so raw data and samples are pruned.
+new_procedure('prune', |raw_days, sample_days| {
+    raw_from = datetime().move('days', -raw_days);
+    from = datetime().move('days', -sample_days);
+    seen_from = int(raw_from);
+    .raw.values().each(|devs| devs.values().each(|l| l.remove(|r| r.received_at < raw_from)));
+    .aps.values().each(|ap| ap.samples.remove(|s| s.ts < from));
+    .sensors.values().each(|s| s.samples.remove(|x| x.ts < from));
+    .subscriptions.values().each(|sub| {
+        sub.tests.remove(|t| t.ts < raw_from);
+        sub.kpis.remove(|k| k.ts < from);
+        sub.summaries.remove(|x| x.ts < from);
+    });
+    .seen.keys().each(|k| {
+        if (.seen.get(k) < seen_from) {
+            .seen.del(k);
+        };
+    });
+    nil;
+});
+// ---
+task(datetime().move('minutes', 5), |task| {
+    wse(run('prune', 2, 7));
+    task.again_in('hours', 1);
+});

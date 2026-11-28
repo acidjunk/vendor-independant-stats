@@ -1,0 +1,122 @@
+{
+ "_note": "Synthetic fixture built from the documented schema (see vendor notes). Not real production data. GET /orgs/{org_id}/stats/devices?type=ap.",
+ "ts": "2026-11-12T18:00:00Z",
+ "org_id": "org-demo",
+ "site_names": {
+  "site-mist-1": "Demo MBO Mist Lab"
+ },
+ "aps": [
+  {
+   "id": "00000000-0000-0000-1000-5c5b35000110",
+   "mac": "5c5b35000110",
+   "name": "mist-lab-ap-1",
+   "serial": "A07122301",
+   "model": "AP45",
+   "site_id": "site-mist-1",
+   "status": "connected",
+   "uptime": 345601,
+   "last_seen": 1794506400,
+   "num_clients": 9,
+   "cpu_util": 5,
+   "mem_used_kb": 300000,
+   "mem_total_kb": 1000000,
+   "radio_stat": {
+    "band_24": {
+     "channel": 11,
+     "bandwidth": 20,
+     "power": 10,
+     "noise_floor": -91,
+     "num_clients": 2,
+     "mac": "5c5b35000110",
+     "util_all": 52,
+     "util_tx": 10,
+     "util_rx_in_bss": 12,
+     "util_rx_other_bss": 25,
+     "util_non_wifi": 5
+    },
+    "band_5": {
+     "channel": 44,
+     "bandwidth": 40,
+     "power": 17,
+     "noise_floor": -96,
+     "num_clients": 7,
+     "mac": "5c5b350001a0",
+     "util_all": 21,
+     "util_tx": 6,
+     "util_rx_in_bss": 9,
+     "util_rx_other_bss": 4,
+     "util_non_wifi": 2
+    },
+    "band_6": {
+     "channel": 37,
+     "bandwidth": 160,
+     "power": 20,
+     "noise_floor": -98,
+     "num_clients": 0,
+     "mac": "5c5b350001c1",
+     "util_all": 3,
+     "util_tx": 1,
+     "util_rx_in_bss": 1,
+     "util_rx_other_bss": 1,
+     "util_non_wifi": 0
+    }
+   }
+  },
+  {
+   "id": "00000000-0000-0000-1000-5c5b35000120",
+   "mac": "5c5b35000120",
+   "name": "mist-lab-ap-2",
+   "serial": "A07122302",
+   "model": "AP45",
+   "site_id": "site-mist-1",
+   "status": "disconnected",
+   "uptime": 345602,
+   "last_seen": 1794506400,
+   "num_clients": 18,
+   "cpu_util": 5,
+   "mem_used_kb": 300000,
+   "mem_total_kb": 1000000,
+   "radio_stat": {
+    "band_24": {
+     "channel": 11,
+     "bandwidth": 20,
+     "power": 10,
+     "noise_floor": -91,
+     "num_clients": 4,
+     "mac": "5c5b35000120",
+     "util_all": 52,
+     "util_tx": 10,
+     "util_rx_in_bss": 12,
+     "util_rx_other_bss": 25,
+     "util_non_wifi": 5
+    },
+    "band_5": {
+     "channel": 44,
+     "bandwidth": 40,
+     "power": 17,
+     "noise_floor": -96,
+     "num_clients": 14,
+     "mac": "5c5b350001d0",
+     "util_all": 21,
+     "util_tx": 6,
+     "util_rx_in_bss": 9,
+     "util_rx_other_bss": 4,
+     "util_non_wifi": 2
+    },
+    "band_6": {
+     "channel": 37,
+     "bandwidth": 160,
+     "power": 20,
+     "noise_floor": -98,
+     "num_clients": 0,
+     "mac": "5c5b350001c2",
+     "util_all": 3,
+     "util_tx": 1,
+     "util_rx_in_bss": 1,
+     "util_rx_other_bss": 1,
+     "util_non_wifi": 0
+    }
+   }
+  }
+ ]
+}

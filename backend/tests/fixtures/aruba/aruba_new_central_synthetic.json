@@ -1,0 +1,129 @@
+{
+ "_note": "Synthetic fixture built from the documented schema (see vendor notes). Not real production data. Keys as parsed by aruba_client.schema (AccessPoint, Radio); radio bssids/tx/rx split per new Central radio list.",
+ "ts": "2026-11-12T18:00:00Z",
+ "site_name": "Demo Hogeschool Padualaan",
+ "aps": [
+  {
+   "serialNumber": "CNARB00001",
+   "deviceName": "padu-ap-01",
+   "model": "AP-635",
+   "macAddress": "00:0b:86:aa:01:00",
+   "status": "ONLINE",
+   "siteId": "site-123",
+   "siteName": "Demo Hogeschool Padualaan",
+   "firmwareVersion": "10.7.1.0",
+   "uptimeInMillis": 864000001,
+   "clientCount": 23,
+   "cpuUtilization": 8,
+   "memoryFree": 512000000
+  },
+  {
+   "serialNumber": "CNARB00002",
+   "deviceName": "padu-ap-02",
+   "model": "AP-635",
+   "macAddress": "00:0b:86:aa:02:00",
+   "status": "ONLINE",
+   "siteId": "site-123",
+   "siteName": "Demo Hogeschool Padualaan",
+   "firmwareVersion": "10.7.1.0",
+   "uptimeInMillis": 864000002,
+   "clientCount": 17,
+   "cpuUtilization": 9,
+   "memoryFree": 512000000
+  },
+  {
+   "serialNumber": "CNARB00003",
+   "deviceName": "padu-ap-03",
+   "model": "AP-635",
+   "macAddress": "00:0b:86:aa:03:00",
+   "status": "OFFLINE",
+   "siteId": "site-123",
+   "siteName": "Demo Hogeschool Padualaan",
+   "firmwareVersion": "10.7.1.0",
+   "uptimeInMillis": 864000003,
+   "clientCount": 0,
+   "cpuUtilization": 10,
+   "memoryFree": 512000000
+  }
+ ],
+ "radios": {
+  "CNARB00001": [
+   {
+    "radioNumber": 0,
+    "band": "2.4 GHz",
+    "bandwidth": "20 MHz",
+    "channel": "6",
+    "channelUtilization": 41,
+    "txUtilization": 12,
+    "rxUtilization": 25,
+    "nonWifiInterference": 4,
+    "clientCount": 5,
+    "macAddress": "00:0b:86:aa:01:00",
+    "noiseFloor": -93,
+    "power": 12,
+    "status": "UP",
+    "bssids": [
+     "00:0b:86:aa:01:00"
+    ]
+   },
+   {
+    "radioNumber": 1,
+    "band": "5 GHz",
+    "bandwidth": "80 MHz",
+    "channel": "36",
+    "channelUtilization": 18,
+    "txUtilization": 8,
+    "rxUtilization": 9,
+    "nonWifiInterference": 1,
+    "clientCount": 18,
+    "macAddress": "00:0b:86:aa:01:10",
+    "noiseFloor": -95,
+    "power": 18,
+    "status": "UP",
+    "bssids": [
+     "00:0b:86:aa:01:10",
+     "00:0b:86:aa:01:11"
+    ]
+   }
+  ],
+  "CNARB00002": [
+   {
+    "radioNumber": 0,
+    "band": "2.4 GHz",
+    "bandwidth": "20 MHz",
+    "channel": "6",
+    "channelUtilization": 41,
+    "txUtilization": 12,
+    "rxUtilization": 25,
+    "nonWifiInterference": 4,
+    "clientCount": 3,
+    "macAddress": "00:0b:86:aa:02:00",
+    "noiseFloor": -93,
+    "power": 12,
+    "status": "UP",
+    "bssids": [
+     "00:0b:86:aa:02:00"
+    ]
+   },
+   {
+    "radioNumber": 1,
+    "band": "5 GHz",
+    "bandwidth": "80 MHz",
+    "channel": "36",
+    "channelUtilization": 18,
+    "txUtilization": 8,
+    "rxUtilization": 9,
+    "nonWifiInterference": 1,
+    "clientCount": 14,
+    "macAddress": "00:0b:86:aa:02:10",
+    "noiseFloor": -95,
+    "power": 18,
+    "status": "UP",
+    "bssids": [
+     "00:0b:86:aa:02:10",
+     "00:0b:86:aa:02:11"
+    ]
+   }
+  ]
+ }
+}

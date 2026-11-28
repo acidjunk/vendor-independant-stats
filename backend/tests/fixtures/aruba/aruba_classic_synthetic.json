@@ -1,0 +1,36 @@
+{
+ "_note": "Synthetic fixture built from the documented schema (see vendor notes). Not real production data. Classic Central /monitoring/v2/aps (field names I).",
+ "ts": "2026-11-12T18:00:00Z",
+ "aps": [
+  {
+   "serial": "CNARB00001",
+   "name": "padu-ap-01",
+   "macaddr": "00:0b:86:aa:01:00",
+   "model": "AP-635",
+   "status": "Up",
+   "site": "Demo Hogeschool Padualaan",
+   "client_count": 23,
+   "cpu_utilization": 8,
+   "mem_free": 512000000,
+   "uptime": 864000,
+   "radios": [
+    {
+     "band": 0,
+     "channel": "6",
+     "macaddr": "00:0b:86:aa:01:00",
+     "tx_power": 12,
+     "utilization": 41,
+     "status": "Up"
+    },
+    {
+     "band": 1,
+     "channel": "36E",
+     "macaddr": "00:0b:86:aa:01:10",
+     "tx_power": 18,
+     "utilization": 18,
+     "status": "Up"
+    }
+   ]
+  }
+ ]
+}
