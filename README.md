@@ -2,6 +2,12 @@
 
 Prototype for the technical design *Wireless statistieken v2*: wireless statistics from every vendor (Aruba, Juniper Mist, OpenWiFi, UXI, Orb) are parsed in their own shape, mapped to one vendor independent layer keyed on `subscription_id`, stored in ThingsDB and shown in a NOC style web UI.
 
+## Demo
+
+<video src="https://github.com/acidjunk/vendor-independant-stats/raw/main/docs/stats.mp4" controls muted width="100%"></video>
+
+Video does not play? Open [`docs/stats.mp4`](docs/stats.mp4).
+
 Background per vendor: the design page *Wireless statistieken: vendors naast elkaar* and its vendor pages (UXI, Orb, Aruba, Mist, OpenWiFi).
 
 ```text
